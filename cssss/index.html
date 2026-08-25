@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VerificaHoje - Checagem de Notícias</title>
+  <style>
+    :root {
+      --red-primary: #D32F2F;
+      --red-dark: #9A0007;
+      --red-light: #FFEBEE;
+      --bg-white: #FFFFFF;
+      --text-dark: #212121;
+      --text-muted: #666666;
+      --true-color: #2E7D32;
+      --false-color: #C62828;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #F8F9FA;
+      color: var(--text-dark);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Cabeçalho */
+    header {
+      background-color: var(--red-primary);
+      color: var(--bg-white);
+      padding: 1.5rem 2rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .header-content {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      font-weight: 300;
+      font-size: 0.9rem;
+      display: block;
+      opacity: 0.9;
+    }
+
+    /* Container Principal */
+    main {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      flex: 1;
+      width: 100%;
+    }
+
+    /* Barra de Pesquisa */
+    .search-container {
+      background-color: var(--bg-white);
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      border-left: 5px solid var(--red-primary);
+      margin-bottom: 2rem;
+    }
+
+    .search-box {
+      display: flex;
+      gap: 10px;
+    }
+
+    .search-box input {
+      flex: 1;
+      padding: 0.8rem 1rem;
+      border: 1px solid #E0E0E0;
+      border-radius: 4px;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--red-primary);
+    }
+
+    /* Lista de Notícias */
+    .news-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .news-card {
+      background-color: var(--bg-white);
+      border: 1px solid #E0E0E0;
+      border-radius: 8px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+      transition: transform 0.2s ease;
+    }
+
+    .news-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .news-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.8rem;
+      gap: 1rem;
+    }
+
+    .news-title {
+      font-size: 1.25rem;
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+
+    .badge {
+      padding: 0.4rem 0.8rem;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .badge-verdadeiro {
+      background-color: #E8F5E9;
+      color: var(--true-color);
+      border: 1px solid var(--true-color);
+    }
+
+    .badge-falso {
+      background-color: var(--red-light);
+      color: var(--false-color);
+      border: 1px solid var(--false-color);
+    }
+
+    .news-date {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.8rem;
+    }
+
+    .news-explanation {
+      font-size: 0.98rem;
+      line-height: 1.5;
+      color: #424242;
+    }
+
+    /* Botão / Link para Notícia Completa */
+    .btn-read-more {
+      display: inline-block;
+      margin-top: 1rem;
+      color: var(--red-primary);
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .btn-read-more:hover {
+      color: var(--red-dark);
+      text-decoration: underline;
+    }
+
+    /* Rodapé */
+    footer {
+      background-color: var(--red-dark);
+      color: var(--bg-white);
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: auto;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-content">
+      <div class="logo">
+        <h1>VERIFICA<span>CHECAGEM DE NOTÍCIAS</span></h1>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="search-container">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Pesquisar notícia ou tema do dia..." onkeyup="filterNews()">
+      </div>
+    </section>
+
+    <section class="news-grid" id="newsGrid">
+      <!-- As notícias serão carregadas via JavaScript -->
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Verifica - Central de Checagem de Fatos</p>
+  </footer>
+
+  <script>
+    // Lista de notícias cadastradas com os links para ver a notícia completa
+    const newsData = [
+      {
+        id: 1,
+        title: "Cientistas descobrem nova espécie de planta na Floresta Amazônica",
+        status: "verdadeiro",
+        date: "25 de Agosto de 2026",
+        explanation: "A descoberta foi confirmada por pesquisadores do Instituto de Botânica após dois anos de análises taxonômicas na região central da floresta.",
+        link: "https://exemplo.com/noticia-planta-amazonia"
+      },
+      {
+        id: 2,
+        title: "Governo vai proibir a circulação de carros a gasolina a partir do mês que vem",
+        status: "falso",
+        date: "25 de Agosto de 2026",
+        explanation: "Trata-se de um boato espalhado em redes sociais. Não há nenhum decreto ou projeto de lei aprovado para banir veículos a combustão no curto prazo.",
+        link: "https://exemplo.com/checagem-carros-gasolina"
+      },
+      {
+        id: 3,
+        title: "Novo telescópio espacial envia imagens inéditas de galáxias distantes",
+        status: "verdadeiro",
+        date: "24 de Agosto de 2026",
+        explanation: "A agência espacial divulgou hoje o primeiro lote de dados capturados pela missão, mostrando detalhes de aglomerados estelares a bilhões de anos-luz.",
+        link: "https://exemplo.com/noticia-telescopio-imagens"
+      },
+      {
+        id: 4,
+        title: "Beber água com limão em jejum cura totalmente o diabetes",
+        status: "falso",
+        date: "24 de Agosto de 2026",
+        explanation: "Estudos médicos reforçam que a mistura pode auxiliar na hidratação, mas não possui nenhuma propriedade terapêutica capaz de curar o diabetes.",
+        link: "https://exemplo.com/checagem-agua-limao-diabetes"
+      }
+    ];
+
+    // Função para renderizar as notícias na tela
+    function renderNews(items) {
+      const newsGrid = document.getElementById('newsGrid');
+      newsGrid.innerHTML = '';
+
+      if (items.length === 0) {
+        newsGrid.innerHTML = '<p style="text-align: center; color: var(--text-muted);">Nenhuma notícia encontrada.</p>';
+        return;
+      }
+
+      items.forEach(item => {
+        const isTrue = item.status === 'verdadeiro';
+        const badgeClass = isTrue ? 'badge-verdadeiro' : 'badge-falso';
+        const badgeText = isTrue ? '✓ Verdadeiro' : '✕ Falso';
+
+        const card = document.createElement('article');
+        card.className = 'news-card';
+        card.innerHTML = `
+          <div class="news-header">
+            <h2 class="news-title">${item.title}</h2>
+            <span class="badge ${badgeClass}">${badgeText}</span>
+          </div>
+          <div class="news-date">Checado em: ${item.date}</div>
+          <p class="news-explanation">${item.explanation}</p>
+          <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="btn-read-more">Ler notícia completa →</a>
+        `;
+        newsGrid.appendChild(card);
+      });
+    }
+
+    // Função de filtro de busca
+    function filterNews() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const filtered = newsData.filter(item => 
+        item.title.toLowerCase().includes(query) || 
+        item.explanation.toLowerCase().includes(query)
+      );
+      renderNews(filtered);
+    }
+
+    // Carrega as notícias na inicialização
+    renderNews(newsData);
+  </script>
+
+</body>
+</html>
